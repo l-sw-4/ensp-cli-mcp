@@ -1,0 +1,23 @@
+[project]
+name = "ensp-cli-mcp"
+version = "0.1.0"
+description = "Huawei eNSP CLI MCP Server for Telnet session management"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+    "pywinauto>=0.6.8",
+    "pywin32>=306",
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+ensp-cli-mcp = "server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+include = ["server.py"]
